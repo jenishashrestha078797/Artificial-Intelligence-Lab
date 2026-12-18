@@ -1,49 +1,45 @@
-%Knowledge Base 1
-woman(ria).
-woman(jo).
-woman(yogita).
-playsAirGuitar(jo).
-party.
 
+% Knowledge Base 1:Facts
+% Scenario: College Library
 
-%Knowledge Base 2
-happy(yogita).
-listens2Music(ria).
-listens2Music(yogita):-
-    happy(yogita).
-playsAirGuitar(ria):-
-    listens2Music(ria).
-playsAirGuitar(yogita):-
-    listens2Music(yogita).
+book(python).
+book(ai).
+book(dataStructure).
+member(reeva).
+member(bikash).
+member(priya).
 
+libraryOpen.
 
-%Knowledgw Base 3
-happy(vanu).
-listens2Music(bhoj).
-playsAirGuitar(vanu):-
-    listens2Music(vanu),
-    happy(vanu).
-playsAirGuitar(bhoj):-
-    happy(bhoj).
-playsAirGuitar(bhoj):-
-    listens2Music(bhoj).
+% Knowledge Base 2:Facts and Rules
+% Scenario: Reading Habit
+
+freetime(reeva).
+likesreading(bikash).
+likesreading(reeva) :- freetime(reeva).
+borrowsbook(reeva) :- likesreading(reeva).
+borrowsbook(bikash) :- likesreading(bikash).
+
+%Knowledge Base 3
+hasIdCard(reeva).
+hasPass(priya).
+entersStudyRoom(reeva) :-
+    member(reeva),
+    hasIdCard(reeva).
+entersStudyRoom(priya) :-
+    member(priya),
+    hasIdCard(priya).
+entersStudyRoom(priya) :-
+    member(priya),
+    hasPass(priya).
 
 %Knowledge Base 4
-woman(ria).
-woman(jo).
-woman(yogita).
+borrowed(reeva, python).
+borrowed(bikash, ai).
+borrowed(priya, ai).
+borrowed(reeva, dataStructure).
 
-loves(vanu,ria).
-loves(madan,ria).
-loves(pumpkin,honey_bunny).
-loves(honey_bunny,pumpkin).
-
-% Knowledge Base 5
-loves(vanu,ria).
-loves(madan,ria).
-loves(pumpkin,honey_bunny).
-loves(honey_bunny,pumpkin).
-
-jealous(X,Y):-
-loves(X,Y),loves(Y,Z).
-
+% Knowledge Base 5 (Variables in Rules)
+readsSameBook(X, Y) :-
+    borrowed(X, Z),
+    borrowed(Y, Z).
