@@ -1,4 +1,4 @@
-# Lab 3-Vacuum Cleaning Agent
+# Lab 2-Vacuum Cleaning Agent
 
 ## Theory
 A Vacuum Cleaning Agent is a simple example of an Artificial Intelligence (AI) agent that is used to clean dirty rooms automatically. It observes the condition of the room and performs actions based on whether the room is clean or dirty.
