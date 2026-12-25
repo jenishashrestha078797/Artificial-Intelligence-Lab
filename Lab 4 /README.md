@@ -1,4 +1,4 @@
-# Lab 4 - Search Algorithm
+# Lab 4 
 
 ## Water Jug Problem
 
